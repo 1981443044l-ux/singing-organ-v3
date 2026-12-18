@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3eee3"><title>声之森 · The Singing Organ</title><meta name="description" content="探索微缩机械音乐装置，释放小球奏响铃声。"><link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script></head>
+<body><main class="experience"><header class="header"><div class="brand"><span class="brandmark">♬</span><span>声之森 <small>THE SINGING ORGAN</small></span></div><div class="header-actions"><button id="mute" title="静音" aria-label="静音">♫ <span>声音开启</span></button><button id="info" aria-label="关于模型">ⓘ</button></div></header>
+<section class="view"><div class="intro"><h1>声之森<span>.</span></h1><p>探索声之森，听见每一处冬日的回响。</p></div><div id="canvas" aria-label="可旋转三维装置模型"></div><div id="snow" aria-hidden="true"></div><div id="hotspots" aria-label="模型上的可互动构件"></div><div id="loading">正在搭建声之森…</div><div class="view-tools"><button id="home" title="复位镜头" aria-label="复位镜头">⌂</button><button id="zoomIn" title="放大" aria-label="放大">+</button><button id="zoomOut" title="缩小" aria-label="缩小">−</button></div><div class="hint">拖动旋转 · 滚轮 / 双指缩放</div><div class="model-tag">V3 互动探索</div></section>
+<aside class="panel">
+<nav class="play-nav" aria-label="互动玩法">
+<button class="mode active" data-mode="ball" aria-pressed="true"><span>◉</span>投球</button>
+<button class="mode" data-mode="bell" aria-pressed="false"><span>♬</span>敲铃</button>
+<button class="mode" data-mode="light" aria-pressed="false"><span>✦</span>寻光</button>
+<button class="mode" data-mode="tour" aria-pressed="false"><span>◎</span>漫游</button>
+</nav>
+<div id="ballPane" class="play-pane"><div class="panel-heading"><div><h2>选择一条旋律</h2></div><div class="active-count"><span id="ballCount">0</span> 颗运行中</div></div>
+<div class="tracks" role="group" aria-label="选择轨道"><button class="track selected" data-track="0" aria-pressed="true"><span class="track-icon red">A</span><span><strong>高空序曲</strong><small>清脆高音铃</small></span><span class="radio"></span></button><button class="track" data-track="1" aria-pressed="false"><span class="track-icon blue">B</span><span><strong>林间回响</strong><small>温润中音铃</small></span><span class="radio"></span></button><button class="track" data-track="2" aria-pressed="false"><span class="track-icon gold">C</span><span><strong>冬日低语</strong><small>柔和低音铃</small></span><span class="radio"></span></button></div>
+<button id="release" class="release"><span>＋</span> 释放小球 <small>开始奏乐</small></button><div class="playback"><button id="auto" aria-pressed="false">♫ 自动演奏</button><button id="pause" aria-pressed="false">Ⅱ 暂停</button><button id="reset">↺ 清空</button></div>
+<div class="settings"><label><span>轨道高亮</span><input type="checkbox" id="highlight" checked><i></i></label><label><span>跟随小球</span><input type="checkbox" id="follow"><i></i></label></div><div class="now"><span class="pulse"></span><span id="status" role="status" aria-live="polite">选择轨道，释放第一颗小球。</span></div></div>
+<section id="bellPane" class="play-pane" hidden>
+<div class="panel-heading"><h2>林间风铃</h2><span class="active-count" id="bellCount">0 次敲响</span></div>
+<p class="mode-copy">点按模型中的音符，或使用下面的六个音键，创作自己的旋律。</p>
+<div id="bellKeys" class="bell-keys" role="group" aria-label="六个原创音键"></div>
+<div class="challenge"><div class="subhead">回声记忆 <span id="roundLabel">第 1 关</span></div><p id="challengeText" aria-live="polite">观察亮起的音键，然后按相同顺序奏响。</p><div id="sequenceDots" class="sequence-dots" aria-hidden="true"></div><button id="startChallenge" class="action-primary">开始挑战</button><button id="quitChallenge" class="action-secondary" hidden>退出挑战</button></div>
+<button class="action-secondary" id="wind">吹动风铃 · 听一阵风</button>
+<div class="mode-status" id="bellStatus" role="status">自由演奏中</div>
+</section>
+<section id="lightPane" class="play-pane" hidden>
+<div class="panel-heading"><h2>点亮声林</h2><div class="active-count"><span id="litCount">0</span> / 8</div></div>
+<p class="mode-copy">旋转模型，寻找藏在底座和塔架上的八处灯盏；也可用编号辅助点亮。</p>
+<div class="light-progress" id="lightProgress" aria-label="点灯进度"></div>
+<div class="light-grid" id="lightGrid" role="group" aria-label="灯盏控制"></div>
+<button id="allLights" class="action-primary">点亮全部</button><button id="clearLights" class="action-secondary">熄灭灯盏</button>
+<div class="mode-status" id="lightStatus" role="status">选中灯盏点亮它，试试星夜模式。</div>
+</section>
+<section id="tourPane" class="play-pane" hidden>
+<div class="panel-heading"><h2>声音漫游</h2></div>
+<p class="mode-copy">从不同高度观察木构、管束、铃铛和轨道，沿着装置展开自己的微缩旅行。</p>
+<button class="tour-card" data-spot="0"><span class="tour-symbol">◎</span><span><strong>全景鸟瞰</strong><small>完整装置与木质底座</small></span></button>
+<button class="tour-card" data-spot="1"><span class="tour-symbol">◈</span><span><strong>塔顶探秘</strong><small>拱顶与红色机械头</small></span></button>
+<button class="tour-card" data-spot="2"><span class="tour-symbol">♫</span><span><strong>铃声廊道</strong><small>近看曲线轨道与铃铛</small></span></button>
+<button class="tour-card" data-spot="3"><span class="tour-symbol">▤</span><span><strong>底座仰望</strong><small>木构支撑与灯盏</small></span></button>
+<button id="orbit" class="action-primary" aria-pressed="false">开启自动环游</button><div class="mode-status" id="tourStatus" role="status">选择观察视角，或拖动自由探索。</div>
+</section>
+<div class="environment"><div class="subhead">场景氛围</div><div class="scene-switch" role="group" aria-label="光照时间"><button data-scene="day" aria-pressed="true">☀ 日光</button><button data-scene="dusk" aria-pressed="false">◐ 暮色</button><button data-scene="night" aria-pressed="false">☾ 星夜</button></div><div class="env-bottom"><button id="snowToggle" aria-pressed="false">❄ 飘雪</button><label><span>音量</span><input type="range" id="volume" min="0" max="1" step=".05" value=".55"></label></div></div>
+<p class="disclaimer">V3 互动概念原型。结构依据现场参考推定，新增玩法与原有轨道均为独立模拟。</p></aside></main>
+<dialog id="about"><button class="close" id="closeInfo" aria-label="关闭">×</button><h2>关于声之森</h2><p>以广州太古汇的公共声音艺术装置为视觉参考，使用 Three.js 生成独立的微缩模型。当前为非官方概念原型，并非施工级数字孪生。</p><p>轨道走向、背面结构、音符映射为模拟，铃声在浏览器中实时合成。请先获得相应授权再进行商业发布。</p><a href="https://www.d-a-s.cn/cn/showprojectbyitem.php?art_no=0138" target="_blank" rel="noopener">设计方项目资料</a></dialog><script type="module" src="./app.js"></script></body></html>
